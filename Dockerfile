@@ -1,4 +1,4 @@
-# Imagen de producción ligera. Requiere Node >= 22.13 (SQLite integrado: node:sqlite).
+# Imagen de produccion ligera. Requiere Node >= 22.13 (SQLite integrado: node:sqlite).
 FROM node:22-alpine
 
 ENV NODE_ENV=production \
@@ -8,14 +8,14 @@ ENV NODE_ENV=production \
 
 WORKDIR /app
 
-# Se copia primero package.json para aprovechar la caché de capas de Docker.
+# Se copia primero package.json para aprovechar la cache de capas de Docker.
 COPY package.json ./
 RUN npm install --omit=dev && npm cache clean --force
 
 COPY backend ./backend
 COPY frontend ./frontend
 
-# Directorios de datos y logs con permisos del usuario no-root (los volúmenes heredan este propietario).
+# Directorios de datos y logs con permisos del usuario no-root (los volumenes heredan este propietario).
 RUN mkdir -p /app/data /app/logs && chown -R node:node /app
 USER node
 

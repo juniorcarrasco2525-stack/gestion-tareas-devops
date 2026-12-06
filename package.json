@@ -1,7 +1,7 @@
 {
   "name": "sistema-gestion-tareas-devops",
   "version": "1.0.0",
-  "description": "Sistema de Gestión de Tareas - DevOps. Proyecto final de Electiva 1: Introducción a DevOps (ITLA).",
+  "description": "Sistema de Gestion de Tareas - DevOps. Proyecto final de Electiva 1: Introduccion a DevOps (ITLA).",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",

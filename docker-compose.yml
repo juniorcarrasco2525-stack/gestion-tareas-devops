@@ -1,4 +1,4 @@
-# Aplicación + Prometheus. Uso: docker compose up -d --build
+# Aplicacion + Prometheus. Uso: docker compose up -d --build
 services:
   app:
     build: .
@@ -12,7 +12,7 @@ services:
       DB_PATH: /app/data/tareas.db
       LOG_DIR: /app/logs
       LOG_LEVEL: ${LOG_LEVEL:-info}
-      # Pon "true" solo para la demostración de alertas (habilita /api/debug/error).
+      # Pon "true" solo para la demostracion de alertas (habilita /api/debug/error).
       ENABLE_DEBUG_ENDPOINTS: ${ENABLE_DEBUG_ENDPOINTS:-false}
     volumes:
       - tareas-data:/app/data

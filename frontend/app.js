@@ -34,7 +34,7 @@ function formatearFecha(iso) {
   return new Date(iso).toLocaleString('es-DO', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-// --- Validación del formulario (espejo de las reglas del servidor) ---
+// Validacion del formulario (espejo de las reglas del servidor)
 function validarFormulario() {
   const titulo = $('titulo').value.trim();
   const descripcion = $('descripcion').value.trim();
@@ -44,16 +44,16 @@ function validarFormulario() {
   $('titulo').classList.remove('invalid');
   $('descripcion').classList.remove('invalid');
   if (!titulo) {
-    $('err-titulo').textContent = 'El título es obligatorio';
+    $('err-titulo').textContent = 'El titulo es obligatorio';
     $('titulo').classList.add('invalid');
     valido = false;
   } else if (titulo.length > 120) {
-    $('err-titulo').textContent = 'El título no puede superar 120 caracteres';
+    $('err-titulo').textContent = 'El titulo no puede superar 120 caracteres';
     $('titulo').classList.add('invalid');
     valido = false;
   }
   if (descripcion.length > 500) {
-    $('err-descripcion').textContent = 'La descripción no puede superar 500 caracteres';
+    $('err-descripcion').textContent = 'La descripcion no puede superar 500 caracteres';
     $('descripcion').classList.add('invalid');
     valido = false;
   }
@@ -85,7 +85,7 @@ function editarTarea(tarea) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// --- Renderizado (siempre con textContent: evita inyección de HTML) ---
+// Renderizado (siempre con textContent: evita inyeccion de HTML)
 function crearElemento(etiqueta, clase, texto) {
   const el = document.createElement(etiqueta);
   if (clase) el.className = clase;
